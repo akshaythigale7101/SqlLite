@@ -34,4 +34,4 @@ jobs:
         run: python -c "import CallAlchmy"
 
       - name: Filter test
-        run: python -m pytest SqlAlchmy/test_filter.py -v
+        run: python -m pytest SqlAlchmy/test_student.py -v
