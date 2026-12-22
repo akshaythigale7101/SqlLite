@@ -6,7 +6,7 @@ from ORM_CRUD import CRUDOpertions as StudentCRUD
 from ORM_Filter import FilterTable
 from ORM_Key import Link
 from ORM_Join import joins
-#from SqlAlchmy import ORM_Filter
+import ORM_Filter
 from typing import Optional
 
 
@@ -131,8 +131,8 @@ def handle_menu(choice: Menu) -> bool:
 
     elif choice == Menu.FILTER:
 
-        ORM_Filter.FilterCallFunction(None, None)
-
+        #ORM_Filter.FilterCallFunction(1, 100)
+        ORM_Filter.filter_by_city("South Jessica")
     elif choice == Menu.RELATION:
 
         Link.relation()

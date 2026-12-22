@@ -32,3 +32,6 @@ jobs:
       - name: SqlAlchmy import check
         working-directory: SqlAlchmy
         run: python -c "import CallAlchmy"
+
+      - name: Filter test
+        run: python -m pytest SqlAlchmy/test_filter.py -v
