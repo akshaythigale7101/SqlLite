@@ -18,4 +18,4 @@ def test_filter_by_city(monkeypatch):
                             email="neha@test.com", DeptID=10, salary=35000, city="Mumbai"))
         session.commit()
 
-    assert filter_by_city("Pune") == ["Amit"]
+    assert filter_by_city("Pune") == ["Amit"]#
