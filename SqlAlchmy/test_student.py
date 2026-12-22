@@ -1,21 +1,26 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from Junction import ORMDB
-from ORM_Filter import filter_by_city 
-from ORM_Table import Base, student
+import ORM_Filter
 
 
 def test_filter_by_city(monkeypatch):
-    engine = create_engine("sqlite:///:memory:")   # temporary database
-    Base.metadata.create_all(engine)
-    monkeypatch.setattr(ORMDB, "engine", engine)
+    engine = create_engine("sqlite://")
+    ORM_Filter.StudentTable.metadata.create_all(engine)
+    monkeypatch.setattr(ORM_Filter.StudentDB, "engine", engine)
 
     with Session(engine) as session:
-        session.add(student(id=1, name="Amit", age=20, gender="Male",
-                            email="amit@test.com", DeptID=10, salary=30000, city="Pune"))
-        session.add(student(id=2, name="Neha", age=21, gender="Female",
-                            email="neha@test.com", DeptID=10, salary=35000, city="Mumbai"))
-        session.commit()
+     session.add_all([
+            ORM_Filter.StudentTable(
+                name="Amit", age=22, gender="Male", email="amit@test.com",
+                DeptID=1, salary=30000, city="Pune",
+            ),
+            ORM_Filter.StudentTable(
+                name="Neha", age=23, gender="Female", email="neha@test.com",
+                DeptID=1, salary=35000, city="Mumbai",
+            ),
+        ])
+     session.commit()
 
-    assert filter_by_city("Pune") == ["Amit"]#
+    assert ORM_Filter.filter_by_city("Pune") == ["Amit"]
+    #assert ORM_Filter.filter_by_city("Delhi") == []
